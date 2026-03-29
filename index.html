@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS CORE — Learning Center, Namangan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --red: #C8102E; --red-dark: #9B0E24; --red-light: #F5E0E4;
+    --white: #FFFFFF; --off-white: #FAF9F7; --gray-light: #F2F2F0;
+    --gray-mid: #9A9A96; --gray-dark: #3A3A38; --black: #111110;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); background: var(--white); color: var(--black); overflow-x: hidden; }
+
+  /* NAV */
+  nav { position:fixed; top:0; left:0; right:0; z-index:1000; background:#c8102e; backdrop-filter:blur(12px); border-bottom:1px solid rgba(200,16,46,0.12); padding:0 5%; display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .nav-logo { font-family:var(--font-display); font-size:1.6rem; font-weight:900; color:var(--red); letter-spacing:-0.5px; text-decoration:none; }
+  .nav-logo span { color:var(--black); }
+  .nav-links { display:flex; align-items:center; gap:2rem; list-style:none; }
+  .nav-links a { font-size:0.88rem; font-weight:500; color:var(--gray-dark); text-decoration:none; transition:color var(--transition); }
+  .nav-links a:hover { color:var(--red); }
+  .nav-cta { background:var(--red); color:var(--white) !important; padding:0.5rem 1.3rem; border-radius:4px; font-weight:600 !important; }
+  .nav-cta:hover { background:var(--red-dark) !important; }
+  
+  .nav-links a:hover { color:var(--white); }
+  .nav-cta:hover { background:var(--white) !important; color:var(--red) !important; }
+
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+  .hamburger span { width:24px; height:2px; background:var(--black); border-radius:2px; }
+  .mobile-menu { display:none; position:fixed; top:72px; left:0; right:0; bottom:0; background:var(--white); padding:2rem; z-index:999; flex-direction:column; gap:1.5rem; }
+  .mobile-menu.open { display:flex; }
+  .mobile-menu a { font-size:1.1rem; font-weight:500; color:var(--gray-dark); text-decoration:none; }
+
+  /* HERO */
+  #home { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; padding-top:72px; }
+  .hero-left { background:var(--red); padding:6rem 5% 6rem 8%; display:flex; flex-direction:column; justify-content:center; position:relative; overflow:hidden; margin-top:0.1rem }
+  .hero-left::before { content:''; position:absolute; top:-80px; left:-80px; width:320px; height:320px; border:2px solid rgba(255,255,255,0.1); border-radius:50%; }
+  .hero-left::after { content:''; position:absolute; bottom:-60px; right:-60px; width:240px; height:240px; border:2px solid rgba(255,255,255,0.08); border-radius:50%; }
+  .hero-tag { display:inline-block; background:rgba(255,255,255,0.15); color:rgba(255,255,255,0.9); font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; padding:0.4rem 1rem; border-radius:2px; margin-bottom:1.8rem; width:fit-content; }
+  .hero-title { font-family:var(--font-display); font-size:clamp(2.4rem,5vw,3.8rem); font-weight:900; color:var(--white); line-height:1.1; margin-bottom:1.5rem; }
+  .hero-title em { font-style:italic; color:rgba(255,255,255,0.7); }
+  .hero-desc { font-size:1rem; font-weight:300; color:rgba(255,255,255,0.82); line-height:1.8; max-width:420px; margin-bottom:2.5rem; }
+  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn-primary { background:var(--white); color:var(--red); font-family:var(--font-body); font-size:0.9rem; font-weight:600; padding:0.85rem 2rem; border:none; border-radius:4px; cursor:pointer; text-decoration:none; display:inline-block; transition:var(--transition); }
+  .btn-primary:hover { background:var(--off-white); transform:translateY(-2px); }
+  .btn-outline { background:transparent; color:var(--white); font-family:var(--font-body); font-size:0.9rem; font-weight:500; padding:0.85rem 2rem; border:1.5px solid rgba(255,255,255,0.5); border-radius:4px; cursor:pointer; text-decoration:none; display:inline-block; transition:var(--transition); }
+  .btn-outline:hover { border-color:var(--white); background:rgba(255,255,255,0.08); }
+  .hero-stats { display:flex; gap:2rem; margin-top:3rem; padding-top:2rem; border-top:1px solid rgba(255,255,255,0.15); flex-wrap:wrap; }
+  .stat-num { font-family:var(--font-display); font-size:1.9rem; font-weight:700; color:var(--white); }
+  .stat-label { font-size:0.78rem; color:rgba(255,255,255,0.65); margin-top:2px; }
+  .hero-right { background:var(--off-white); position:relative; display:flex; align-items:center; justify-content:center; padding:4rem; }
+  .hero-img-placeholder { width:100%; max-width:480px; height:400px; background:var(--gray-light); border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; border:2px dashed #d0cfc9; }
+  .placeholder-icon { width:64px; height:64px; background:var(--red-light); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .placeholder-icon svg { width:28px; height:28px; fill:var(--red); }
+  .placeholder-label { font-size:0.82rem; color:var(--gray-mid); text-align:center; line-height:1.6; }
+  .floating-badge { position:absolute; bottom:4rem; right:2rem; background:var(--white); border-radius:10px; padding:0.9rem 1.2rem; box-shadow:0 8px 32px rgba(0,0,0,0.1); display:flex; align-items:center; gap:0.7rem; }
+  .badge-dot { width:10px; height:10px; background:#22c55e; border-radius:50%; animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.2)} }
+  .badge-text { font-size:0.8rem; font-weight:500; color:var(--gray-dark); }
+
+  /* SECTIONS */
+  section { padding:6rem 8%; }
+  .section-tag { font-size:0.72rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--red); margin-bottom:0.8rem; }
+  .section-title { font-family:var(--font-display); font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:700; color:var(--black); line-height:1.2; margin-bottom:1rem; }
+  .section-desc { font-size:1rem; font-weight:300; color:var(--gray-mid); line-height:1.8; max-width:560px; }
+  .section-header { margin-bottom:3.5rem; }
+
+  /* ABOUT */
+  #about { background:var(--off-white); display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+  .about-img-placeholder { width:100%; height:440px; background:var(--gray-light); border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; border:2px dashed #d0cfc9; position:relative; }
+  .about-accent { position:absolute; top:-16px; right:-16px; width:100px; height:100px; background:var(--red); border-radius:10px; z-index:1; }
+  .about-features { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:2rem; }
+  .feature-card { background:var(--white); border-radius:10px; padding:1.2rem; border:1px solid rgba(0,0,0,0.06); transition:var(--transition); }
+  .feature-card:hover { border-color:var(--red); transform:translateY(-3px); }
+  .feature-icon { width:38px; height:38px; background:var(--red-light); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:0.7rem; }
+  .feature-icon svg { width:18px; height:18px; fill:var(--red); }
+  .feature-title { font-size:0.88rem; font-weight:600; color:var(--black); margin-bottom:0.25rem; }
+  .feature-desc { font-size:0.8rem; color:var(--gray-mid); line-height:1.5; }
+
+  /* COURSES */
+  #courses { background:var(--white); }
+  .courses-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1.8rem; }
+  .course-card { border:1px solid rgba(0,0,0,0.08); border-radius:14px; overflow:hidden; transition:var(--transition); background:var(--white); }
+  .course-card:hover { box-shadow:0 12px 40px rgba(200,16,46,0.12); transform:translateY(-4px); }
+  .course-img { width:100%; height:150px; background:var(--gray-light); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem; border-bottom:1px solid rgba(0,0,0,0.06); }
+  .course-img-label { font-size:0.72rem; color:var(--gray-mid); }
+  .course-body { padding:1.4rem; }
+  .course-level { font-size:0.7rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--red); margin-bottom:0.4rem; }
+  .course-name { font-family:var(--font-display); font-size:1.1rem; font-weight:700; color:var(--black); margin-bottom:0.5rem; }
+  .course-desc { font-size:0.84rem; color:var(--gray-mid); line-height:1.7; margin-bottom:1rem; }
+  .course-price { font-size:1.1rem; font-weight:700; color:var(--red); margin-bottom:0.8rem; }
+  .course-price span { font-size:0.78rem; font-weight:400; color:var(--gray-mid); }
+  .course-meta { display:flex; gap:1rem; padding-top:0.8rem; border-top:1px solid var(--gray-light); flex-wrap:wrap; }
+  .meta-item { display:flex; align-items:center; gap:0.35rem; }
+  .meta-item svg { width:13px; height:13px; fill:var(--gray-mid); }
+  .meta-item span { font-size:0.78rem; color:var(--gray-mid); }
+  .course-cta { display:block; text-align:center; background:var(--red-light); color:var(--red); font-size:0.86rem; font-weight:600; padding:0.7rem; text-decoration:none; margin-top:1rem; border-radius:6px; transition:var(--transition); }
+  .course-cta:hover { background:var(--red); color:var(--white); }
+
+  /* RESULTS */
+  #results { background:var(--off-white); }
+  .results-layout { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; margin-bottom:2.5rem; }
+  .result-stat-card { background:var(--white); border-radius:12px; padding:1.3rem 1.5rem; border:1px solid rgba(0,0,0,0.07); display:flex; align-items:center; gap:1.2rem; margin-bottom:1rem; }
+  .result-stat-num { font-family:var(--font-display); font-size:2rem; font-weight:700; color:var(--red); min-width:60px; }
+  .result-stat-label { font-size:0.88rem; color:var(--gray-dark); font-weight:500; }
+  .result-stat-sub { font-size:0.78rem; color:var(--gray-mid); margin-top:2px; }
+  .scores-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:1rem; }
+  .score-card { background:var(--white); border-radius:12px; padding:1.2rem; text-align:center; border:1px solid rgba(0,0,0,0.07); transition:var(--transition); }
+  .score-card:hover { border-color:var(--red); transform:translateY(-3px); }
+  .score-badge { display:inline-flex; align-items:center; justify-content:center; background:var(--red); color:var(--white); font-family:var(--font-display); font-size:1.5rem; font-weight:900; width:62px; height:62px; border-radius:50%; margin-bottom:0.6rem; }
+  .score-type { font-size:0.75rem; color:var(--gray-mid); }
+  .multilevel-banner { background:var(--red); border-radius:14px; padding:2rem 2.5rem; display:flex; align-items:center; gap:2rem; flex-wrap:wrap; }
+  .multilevel-num { font-family:var(--font-display); font-size:3rem; font-weight:900; color:var(--white); }
+  .multilevel-text h3 { font-size:1.1rem; font-weight:700; color:var(--white); margin-bottom:0.3rem; }
+  .multilevel-text p { font-size:0.88rem; color:rgba(255,255,255,0.8); line-height:1.6; }
+
+  /* TEACHERS */
+  #teachers { background:var(--white); }
+  .teachers-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:1.6rem; }
+  .teacher-card { background:var(--white); border-radius:14px; overflow:hidden; border:1px solid rgba(0,0,0,0.07); text-align:center; transition:var(--transition); }
+  .teacher-card:hover { box-shadow:0 8px 28px rgba(200,16,46,0.1); transform:translateY(-3px); }
+  .teacher-photo { width:100%; height:190px; background:var(--gray-light); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.4rem; }
+  .photo-icon { width:64px; height:64px; background:var(--red-light); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .photo-icon svg { width:32px; height:32px; fill:var(--red); }
+  .teacher-info { padding:1.1rem; }
+  .teacher-name { font-family:var(--font-display); font-size:1rem; font-weight:700; color:var(--black); margin-bottom:0.2rem; }
+  .teacher-role { font-size:0.72rem; color:var(--red); font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.5rem; }
+  .teacher-bio { font-size:0.79rem; color:var(--gray-mid); line-height:1.6; }
+  .teacher-tag { display:inline-block; background:var(--red-light); color:var(--red); font-size:0.7rem; font-weight:700; padding:0.22rem 0.65rem; border-radius:20px; margin-top:0.6rem; }
+  .admin-card { border:2px solid var(--red-light); }
+
+  /* CONTACT */
+  #contact { background:var(--off-white); display:grid; grid-template-columns:1fr 1.3fr; gap:5rem; align-items:start; }
+  .contact-item { display:flex; gap:1rem; align-items:flex-start; margin-bottom:1.6rem; }
+  .contact-icon { width:42px; height:42px; min-width:42px; background:var(--red-light); border-radius:10px; display:flex; align-items:center; justify-content:center; }
+  .contact-icon svg { width:19px; height:19px; fill:var(--red); }
+  .contact-item-title { font-size:0.82rem; font-weight:600; color:var(--black); margin-bottom:0.2rem; }
+  .contact-item-val { font-size:0.86rem; color:var(--gray-mid); line-height:1.7; }
+  .contact-item-val a { color:var(--red); text-decoration:none; }
+  .contact-form { background:var(--white); border-radius:16px; padding:2.2rem; border:1px solid rgba(0,0,0,0.07); }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+  .form-group { display:flex; flex-direction:column; gap:0.4rem; margin-bottom:1rem; }
+  .form-group label { font-size:0.8rem; font-weight:500; color:var(--gray-dark); }
+  .form-group input, .form-group textarea, .form-group select { font-family:var(--font-body); font-size:0.88rem; padding:0.72rem 1rem; border:1.5px solid rgba(0,0,0,0.1); border-radius:8px; background:var(--white); color:var(--black); outline:none; transition:border-color var(--transition); }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--red); }
+  .form-group textarea { resize:vertical; min-height:100px; }
+  .form-submit { width:100%; background:var(--red); color:var(--white); font-family:var(--font-body); font-size:0.92rem; font-weight:600; padding:0.9rem; border:none; border-radius:8px; cursor:pointer; transition:var(--transition); }
+  .form-submit:hover { background:var(--red-dark); transform:translateY(-1px); }
+  .form-success { display:none; text-align:center; padding:1rem; background:#f0faf4; border-radius:8px; color:#15803d; font-weight:500; font-size:0.88rem; margin-top:1rem; }
+
+  /* ENROLLMENT */
+  #enrollment { background:var(--red); text-align:center; padding:6rem 8%; }
+  .enroll-title { font-family:var(--font-display); font-size:clamp(2rem,4vw,3rem); font-weight:900; color:var(--white); margin-bottom:1rem; }
+  .enroll-desc { font-size:1rem; color:rgba(255,255,255,0.78); max-width:520px; margin:0 auto 2.5rem; line-height:1.8; font-weight:300; }
+  .enroll-form { max-width:640px; margin:0 auto; background:rgba(255,255,255,0.1); border-radius:16px; padding:2.5rem; border:1px solid rgba(255,255,255,0.2); text-align:left; }
+  .enroll-form .form-group label { color:rgba(255,255,255,0.85); }
+  .enroll-form .form-group input, .enroll-form .form-group select { background:rgba(255,255,255,0.95); border:1.5px solid transparent; }
+  .enroll-submit { width:100%; background:var(--white); color:var(--red); font-family:var(--font-body); font-size:1rem; font-weight:700; padding:1rem; border:none; border-radius:8px; cursor:pointer; transition:var(--transition); margin-top:0.5rem; }
+  .enroll-submit:hover { background:var(--off-white); transform:translateY(-2px); }
+
+  /* FOOTER */
+  footer { background:var(--black); padding:4rem 8% 2rem; color:rgba(255,255,255,0.6); }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+  .footer-logo { font-family:var(--font-display); font-size:1.5rem; font-weight:900; color:var(--white); margin-bottom:1rem; }
+  .footer-logo span { color:var(--red); }
+  .footer-about { font-size:0.84rem; line-height:1.8; max-width:280px; }
+  .footer-col-title { font-size:0.84rem; font-weight:600; color:var(--white); margin-bottom:1.2rem; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:0.7rem; }
+  .footer-links a { font-size:0.83rem; color:rgba(255,255,255,0.55); text-decoration:none; transition:color var(--transition); }
+  .footer-links a:hover { color:var(--red); }
+  .footer-social { display:flex; gap:0.8rem; margin-top:1.2rem; }
+  .social-btn { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; text-decoration:none; transition:transform 0.2s; }
+  .social-btn:hover { transform:translateY(-2px); }
+  .footer-bottom { padding-top:2rem; border-top:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; flex-wrap:wrap; gap:0.5rem; }
+
+  .fade-in { opacity:0; transform:translateY(24px); transition:opacity 0.6s ease,transform 0.6s ease; }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+
+@media (max-width:900px) {
+
+  /* HERO FIX */
+  #home {
+    display: block;
+    width: 100%;
+  }
+
+  .hero-left {
+    width: 100%;
+    padding: 4rem 5%;
+  }
+
+  .hero-right {
+    display: none;
+  }
+
+  /* ABOUT FIX */
+  #about {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about-img-placeholder {
+    width: 100%;
+    height: auto;
+  }
+
+  /* CONTACT FIX */
+  #contact {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .results-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* NAV */
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width:600px) {
+  section {
+    padding: 4rem 5%;
+  }
+
+  #enrollment {
+    padding: 4rem 5%;
+  }
+
+  footer {
+    padding: 3rem 5% 1.5rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-stats {
+    gap: 1.5rem;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+  emailjs.init("XO3Yv4p6kzlXZPvwB");
+})();
+</script>
+</head>
+<body>
+
+<nav>
+  <img src="images/InShot_20260325_084503992.png" class="nav-logo" style="height:150px;">
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#teachers">Teachers</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#enrollment" class="nav-cta">Enroll Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#courses" onclick="toggleMenu()">Courses</a>
+  <a href="#results" onclick="toggleMenu()">Results</a>
+  <a href="#teachers" onclick="toggleMenu()">Teachers</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#enrollment" onclick="toggleMenu()" style="color:var(--red);font-weight:600;">Enroll Now</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-left">
+    <span class="hero-tag">Namangan's Premier Learning Center</span>
+    <h1 class="hero-title">Unlock Your<br><em>Future</em> with<br>IELTS CORE</h1>
+    <p class="hero-desc">Expert-led English, Maths, and Law courses in Namangan. Real teachers, proven methods, and life-changing results.</p>
+    <div class="hero-btns">
+      <a href="#enrollment" class="btn-primary">Enroll Today</a>
+      <a href="#courses" class="btn-outline">View Courses</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">7.5</div><div class="stat-label">Top IELTS Score</div></div>
+      <div><div class="stat-num">4/4</div><div class="stat-label">B2 Multilevel</div></div>
+      <div><div class="stat-num">4</div><div class="stat-label">Expert Teachers</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-placeholder">
+      <img src="images/illc.jpg" style="width:100%; height:100%; border-radius:10px;">
+    </div>
+    <div class="floating-badge">
+      <div class="badge-dot"></div>
+      <div class="badge-text">Open Mon–Sat · 8:00–18:00</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-placeholder fade-in">
+    <div class="about-accent"></div>
+<img src="images/ieltslc.jpg" style="width:100%; height:100%; border-radius:10px;">
+  </div>
+  <div class="fade-in">
+    <p class="section-tag">About IELTS Core</p>
+    <h2 class="section-title">Where Ambition Meets Expert Guidance</h2>
+    <p class="section-desc">Located in Jumashuy, Namangan, IELTS CORE is a dedicated learning center offering structured English, Maths, and Law programs — from beginner level right through to advanced.</p>
+    <div class="about-features">
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div class="feature-title">Certified Instructors</div>
+        <div class="feature-desc">IELTS specialists and subject experts on every course</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></div>
+        <div class="feature-title">President School Prep</div>
+        <div class="feature-desc">Specialized maths training for entrance exams and olympiads</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div class="feature-title">Small Classes</div>
+        <div class="feature-desc">Personal attention guaranteed for every student</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="feature-title">Proven Results</div>
+        <div class="feature-desc">100% B2 pass rate on the most recent Multilevel test</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-header fade-in">
+    <p class="section-tag">Our Programs</p>
+    <h2 class="section-title">Courses for Every Goal</h2>
+    <p class="section-desc">Whether you're starting from zero or preparing for a high-stakes exam, IELTS CORE has the right program for you.</p>
+  </div>
+  <div class="courses-grid">
+
+    <div class="course-card fade-in">
+      <div class="course-img">
+  <img src="images/english.jpg" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+      <div class="course-body">
+        <div class="course-level"></div>
+        <div class="course-name">English from Basic</div>
+        <p class="course-desc">Start from absolute zero. Build essential grammar, vocabulary, reading, and speaking skills from A1 with dedicated teachers.</p>
+        <div class="course-price">280,000 UZS <span>/ month</span></div>
+        <div class="course-meta">
+          <div class="meta-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8z"/></svg><span>Asiljon / Sevinch</span></div>
+        </div>
+        <a href="#enrollment" class="course-cta" style="margin-top: 54px;">Enroll in this Course</a>
+      </div>
+    </div>
+
+    <div class="course-card fade-in">
+      <div class="course-img">
+  <img src="images/english.jpg" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+      <div class="course-body">
+        <div class="course-level">Intermediate to Advanced · A2 – B2</div>
+        <div class="course-name">English Grammar & IELTS Prep</div>
+        <p class="course-desc">Progress through A2, B1, and B2. Includes full IELTS exam preparation across all four skills: speaking, writing, reading, and listening.</p>
+        <div class="course-price" style="margin-top: 20;">300,000 UZS <span>/ month</span></div>
+        <div class="course-meta">
+          <div class="meta-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8z"/></svg><span>Jahongir / Asiljon</span></div>
+        </div>
+        <a href="#enrollment" class="course-cta" style="margin-top: 39px;"   >Enroll in this Course</a>
+      </div>
+    </div>
+
+    <div class="course-card fade-in">
+      <div class="course-img">
+  <img src="images/maths.jpg" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div class="course-body">
+        <div class="course-level">Basic to Advanced</div>
+        <div class="course-name">Mathematics</div>
+        <p class="course-desc">Full maths curriculum from basics to advanced. Includes dedicated preparation for President School entrance exams and olympiad competitions.</p>
+        <div class="course-price">280,000 UZS <span>/ month</span></div>
+        <div class="course-meta">
+          <div class="meta-item"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8z"/></svg><span>Sherzodbek / Fotima</span></div>
+        </div>
+        <a href="#enrollment" class="course-cta">Enroll in this Course</a>
+      </div>
+    </div>
+
+    <div class="course-card fade-in">
+          <div class="course-img">
+  <img src="images/laws.jpg" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+      <div class="course-body">
+        <div class="course-level">All Levels</div>
+        <div class="course-name">Law</div>
+        <p class="course-desc">Structured law program from fundamental legal principles through to advanced concepts. Ideal for students aiming for university or a legal career.</p>
+        <div class="course-price">280,000 UZS <span>/ month</span></div>
+        <div class="course-meta">
+          <div class="meta-item"><svg viewBox="0 0 24 24" ><path style="color:green" d="M12 2a10 10 0 100 20A10 10 0 0012 2zm.5-5H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg><span>Mon – Sat, 8:00–18:00</span></div>
+        </div>
+        <a href="#enrollment" class="course-cta">Enroll in this Course</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="section-header fade-in">
+    <p class="section-tag">Student Achievements</p>
+    <h2 class="section-title">Real Results from Real Students</h2>
+    <p class="section-desc">Our students consistently achieve scores that open doors to universities and opportunities abroad.</p>
+  </div>
+  <div class="results-layout fade-in">
+    <div>
+      <div class="result-stat-card">
+        <div class="result-stat-num">5</div>
+        <div><div class="result-stat-label">IELTS Exam Takers</div><div class="result-stat-sub">All scored band 6.0 or above</div></div>
+      </div>
+      <div class="result-stat-card">
+        <div class="result-stat-num">7.0</div>
+        <div><div class="result-stat-label">Highest IELTS Band</div><div class="result-stat-sub">Achieved in the latest exam session</div></div>
+      </div>
+      <div class="result-stat-card">
+        <div class="result-stat-num">4/4</div>
+        <div><div class="result-stat-label">Multilevel B2 Pass Rate</div><div class="result-stat-sub">100% — every applicant achieved B2</div></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--black);margin-bottom:1.2rem;">Recent IELTS Band Scores</h3>
+      <div class="scores-grid">
+        <div class="score-card"><div class="score-badge">7.0</div><div class="score-type">Academic IELTS</div></div>
+        <div class="score-card"><div class="score-badge">6.5</div><div class="score-type">Academic IELTS</div></div>
+        <div class="score-card"><div class="score-badge">6.0</div><div class="score-type">Academic IELTS</div></div>
+        <div class="score-card"><div class="score-badge">6.0</div><div class="score-type">Academic IELTS</div></div>
+        <div class="score-card"><div class="score-badge">6.0</div><div class="score-type">Academic IELTS</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="multilevel-banner fade-in">
+    <div class="multilevel-num">4/4</div>
+    <div class="multilevel-text">
+      <h3>100% Multilevel English Test Pass Rate</h3>
+      <p>All 4 students who sat the Multilevel English Test achieved B2 — the highest standard. A direct reflection of the quality coaching at IELTS CORE.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHERS -->
+<section id="teachers">
+  <div class="section-header fade-in">
+    <p class="section-tag">Our Team</p>
+    <h2 class="section-title">The People Behind Your Success</h2>
+    <p class="section-desc">Every instructor at IELTS CORE is qualified, passionate, and fully committed to helping you reach your goals.</p>
+  </div>
+  <div class="teachers-grid">
+
+    <div class="teacher-card fade-in">
+      <div class="teacher-photo">
+        <div class="photo-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+        <div class="placeholder-label" style="font-size:0.72rem;">Photo — 210×190px</div>
+      </div>
+      <div class="teacher-info">
+        <div class="teacher-name">Jahongir</div>
+        <div class="teacher-role">IELTS Instructor & Headmaster</div>
+        <div class="teacher-bio">Founder and head of IELTS CORE. Certified IELTS instructor, leads the center's academic direction and coaches advanced English and IELTS students.</div>
+        <span class="teacher-tag">IELTS Specialist</span>
+      </div>
+    </div>
+
+    <div class="teacher-card fade-in">
+      <div class="teacher-photo">
+        <div class="photo-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+        <div class="placeholder-label" style="font-size:0.72rem;">Photo — 210×190px</div>
+      </div>
+      <div class="teacher-info">
+        <div class="teacher-name">Sherzodbek</div>
+        <div class="teacher-role">Mathematics Teacher</div>
+        <div class="teacher-bio">Teaches maths from basic to advanced. Expert in preparing students for President School entrance exams and olympiad competitions.</div>
+        <span class="teacher-tag">President School Prep</span>
+      </div>
+    </div>
+
+    <div class="teacher-card fade-in">
+      <div class="teacher-photo">
+        <div class="photo-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+        <div class="placeholder-label" style="font-size:0.72rem;">Photo — 210×190px</div>
+      </div>
+      <div class="teacher-info">
+        <div class="teacher-name">Asiljon Botiraliyev</div>
+        <div class="teacher-role">English Teacher</div>
+        <div class="teacher-bio">Teaches English grammar from A1 to advanced. Builds strong foundations and ensures students can apply grammar confidently in exams.</div>
+        <span class="teacher-tag">Grammar Expert</span>
+      </div>
+    </div>
+
+    <div class="teacher-card fade-in">
+      <div class="teacher-photo">
+        <div class="photo-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+        <div class="placeholder-label" style="font-size:0.72rem;">Photo — 210×190px</div>
+      </div>
+      <div class="teacher-info">
+        <div class="teacher-name">Sevinch</div>
+        <div class="teacher-role">English Teacher</div>
+        <div class="teacher-bio">Teaches English grammar from basic to advanced level. Focused on building student confidence in both written and spoken English.</div>
+        <span class="teacher-tag">English Grammar</span>
+      </div>
+    </div>
+
+    <div class="teacher-card fade-in">
+      <div class="teacher-photo">
+        <div class="photo-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+        <div class="placeholder-label" style="font-size:0.72rem;">Photo — 210×190px</div>
+      </div>
+      <div class="teacher-info">
+        <div class="teacher-name">Fotima</div>
+        <div class="teacher-role">Mathematics Teacher</div>
+        <div class="teacher-bio">Teaches maths from basic to advanced. Also specializes in President School entrance exam preparation with proven structured methods.</div>
+        <span class="teacher-tag">President School Prep</span>
+      </div>
+    </div>
+
+    <div class="teacher-card admin-card fade-in">
+      <div class="teacher-photo" style="background:#fff5f5;">
+        <div class="photo-icon"><svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg></div>
+        <div class="placeholder-label" style="font-size:0.72rem;">Photo — 210×190px</div>
+      </div>
+      <div class="teacher-info">
+        <div class="teacher-name">Diyora</div>
+        <div class="teacher-role">Course Administrator</div>
+        <div class="teacher-bio">Handles all enrollments, answers calls, and is your first point of contact. Reach her directly via phone or Telegram to register.</div>
+        <span class="teacher-tag">📞 Enrollments & Calls</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info fade-in">
+    <p class="section-tag">Get In Touch</p>
+    <h2 class="section-title">We'd Love to Hear From You</h2>
+    <p class="section-desc">Questions about courses, schedules, or pricing? Reach us through any channel below and we'll get back to you fast.</p>
+    <div style="margin-top:2.5rem;">
+
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/></svg></div>
+        <div>
+          <div class="contact-item-title">Address</div>
+          <div class="contact-item-val">Jumashuy, Namangan, Uzbekistan<br><a href="https://maps.google.com/?q=VF66+FQ9" target="_blank">📍 Open in Google Maps</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+        <div>
+          <div class="contact-item-title">Phone</div>
+          <div class="contact-item-val"><a href="tel:+998945070706">+998 94 507 07 06</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg></div>
+        <div>
+          <div class="contact-item-title">Telegram</div>
+          <div class="contact-item-val"><a href="https://t.me/Ielts_core_admin" target="_blank">@Ielts_core_admin</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></div>
+        <div>
+          <div class="contact-item-title">Instagram</div>
+          <div class="contact-item-val"><a href="https://instagram.com/ielts_core_lc" target="_blank">@ielts_core_lc</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm.5 5H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+        <div>
+          <div class="contact-item-title">Working Hours</div>
+          <div class="contact-item-val">Monday – Saturday<br>8:00 AM – 6:00 PM<br><span style="color:#22c55e;font-weight:500;">Sunday: Closed</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="contact-form fade-in">
+    <h3 style="font-family:var(--font-display);font-size:1.25rem;font-weight:700;margin-bottom:1.4rem;color:var(--black);">Send us a Message</h3>
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text" placeholder="Your first name" id="cf-fname"></div>
+      <div class="form-group"><label>Last Name</label><input type="text" placeholder="Your last name" id="cf-lname"></div>
+    </div>
+    <div class="form-group"><label>Phone / Telegram</label><input type="text" placeholder="+998 94 507 07 06" id="cf-phone"></div>
+    <div class="form-group"><label>Course Interested In</label>
+      <select id="cf-course">
+        <option value="">-- Select (optional) --</option>
+        <option>English from Basic — A1</option>
+        <option>English Grammar & IELTS Prep — A2 to B2</option>
+        <option>Mathematics</option>
+        <option>Law</option>
+        <option>General Enquiry</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Message</label><textarea placeholder="Write your question here..." id="cf-message"></textarea></div>
+    <button class="form-submit" onclick="submitContact()">Send Message</button>
+    <div class="form-success" id="contact-success">✓ Message sent! We'll get back to you soon.</div>
+  </div>
+</section>
+
+<!-- ENROLLMENT -->
+<section id="enrollment">
+  <h2 class="enroll-title fade-in">Ready to Start?</h2>
+  <p class="enroll-desc fade-in">Fill in your details and our administrator Diyora will contact you within 24 hours to confirm your enrollment and answer any questions.</p>
+  <div class="enroll-form fade-in">
+    <div class="form-row">
+      <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name" id="ef-name"></div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+998 __ ___ __ __" id="ef-phone"></div>
+    </div>
+    <div class="form-group"><label>Select Course</label>
+      <select id="ef-course">
+        <option value="">-- Choose a program --</option>
+        <option>English from Basic — A1 (280,000 UZS/month)</option>
+        <option>English Grammar & IELTS Prep — A2 to B2 (300,000 UZS/month)</option>
+        <option>Mathematics — Basic to Advanced (280,000 UZS/month)</option>
+        <option>Law (280,000 UZS/month)</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Current Level</label>
+      <select id="ef-level">
+        <option value="">-- Select your level --</option>
+        <option>Beginner (A1)</option>
+        <option>Elementary (A2)</option>
+        <option>Intermediate (B1)</option>
+        <option>Upper-Intermediate (B2)</option>
+        <option>Not sure</option>
+      </select>
+    </div>
+    <button class="enroll-submit" onclick="submitEnrollment()">Submit Enrollment Request</button>
+    <div id="enroll-success" style="display:none;text-align:center;padding:1rem;background:rgba(255,255,255,0.15);border-radius:8px;color:white;margin-top:1rem;font-weight:500;">
+      ✓ Enrollment submitted! Diyora will contact you shortly on +998 94 507 07 06.
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">IELTS <span>CORE</span></div>
+      <p class="footer-about">Namangan's trusted learning center for English, Maths, and Law. Real teachers, proven results, and real opportunities for every student.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="https://t.me/Ielts_core_admin" target="_blank" style="background:#229ED9;" title="Telegram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+        </a>
+        <a class="social-btn" href="https://instagram.com/ielts_core_lc" target="_blank" style="background:#E1306C;" title="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        <a class="social-btn" href="tel:+998945070706" style="background:var(--red);" title="Call Us">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#teachers">Teachers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Our Courses</div>
+      <ul class="footer-links">
+        <li><a href="#courses">English — A1 Foundation</a></li>
+        <li><a href="#courses">English — A2 to B2 & IELTS</a></li>
+        <li><a href="#courses">Mathematics</a></li>
+        <li><a href="#courses">Law</a></li>
+        <li><a href="#enrollment">Enroll Now</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 IELTS CORE Learning Center. All rights reserved.</span>
+    <span>Jumashuy, Namangan, Uzbekistan · Mon–Sat 8:00–18:00</span>
+  </div>
+</footer>
+
+<!-- FLOATING TELEGRAM BUTTON -->
+<a href="https://t.me/Ielts_core_admin" target="_blank" title="Message us on Telegram"
+  style="position:fixed;bottom:2rem;right:2rem;z-index:9999;background:#229ED9;color:white;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(34,158,217,0.45);text-decoration:none;transition:transform 0.2s;"
+  onmouseover="this.style.transform='scale(1.12)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+</a>
+
+
+<!-- Js FUNCTIONS SEND US A MESSAGE -->
+ <script>
+function submitContact() {
+  const fname = document.getElementById('cf-fname').value.trim();
+  const lname = document.getElementById('cf-lname').value.trim();
+  const phone = document.getElementById('cf-phone').value.trim();
+  const course = document.getElementById('cf-course').value;
+  const message = document.getElementById('cf-message').value.trim();
+
+  if (!fname || !phone || !message) {
+    alert('Fill Name, Phone, and Message');
+    return;
+  }
+
+  emailjs.send("service_nkgs1w8", "template_ovdrwae", {
+    name: fname + " " + lname,
+    phone: phone,
+    course: course,
+    message: message
+  })
+  .then(() => {
+    document.getElementById('contact-success').style.display = 'block';
+
+    // clear form
+    document.getElementById('cf-fname').value = '';
+    document.getElementById('cf-lname').value = '';
+    document.getElementById('cf-phone').value = '';
+    document.getElementById('cf-message').value = '';
+    document.getElementById('cf-course').selectedIndex = 0;
+  })
+  .catch((error) => {
+    alert("Error sending message");
+    console.error(error);
+  });
+}
+</script>
+<!-- JS FUNCTIONS -->
+
+<!-- ✅ EMAILJS LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+// ✅ INIT EMAILJS
+(function(){
+  emailjs.init("XO3Yv4p6kzlXZPvwB");
+})();
+
+// ✅ MOBILE MENU
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ✅ ENROLLMENT
+function submitEnrollment() {
+  const name = document.getElementById('ef-name').value.trim();
+  const phone = document.getElementById('ef-phone').value.trim();
+  const course = document.getElementById('ef-course').value;
+  const level = document.getElementById('ef-level').value;
+
+  if (!name || !phone || !course) {
+    alert('Fill Name, Phone, Course');
+    return;
+  }
+
+  emailjs.send("service_nkgs1w8", "template_ovdrwae", {
+    name: name,
+    phone: phone,
+    course: course,
+    level: level
+  })
+  .then(() => {
+    document.getElementById('enroll-success').style.display = 'block';
+
+    // clear form
+    document.getElementById('ef-name').value = '';
+    document.getElementById('ef-phone').value = '';
+    document.getElementById('ef-course').selectedIndex = 0;
+    document.getElementById('ef-level').selectedIndex = 0;
+  })
+  .catch((error) => {
+    alert("Error sending. Check console.");
+    console.error(error);
+  });
+}
+
+// ✅ ANIMATION
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html
